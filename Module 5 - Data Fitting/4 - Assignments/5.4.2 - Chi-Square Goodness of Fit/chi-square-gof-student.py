@@ -30,6 +30,14 @@ def categorical_test(_observed, _expected, _alpha):
 
     # YOUR CODE HERE #
 
+    chi_stat, p_value = chisquare(f_obs = _observed, f_exp=_expected )
+
+    #Boolean to reject hypothesis
+    if p_value < _alpha:
+        reject = True
+    else:
+        reject = False
+
     return chi_stat, p_value, reject
 
 
@@ -47,6 +55,10 @@ def expected_normal_counts(_bins, _mu, _std, _num_samples):
     expected_counts = None
 
     # YOUR CODE HERE #
+
+    #Probability of landing in each bin
+    probabilities = norm.cdf(_bins[1:], loc=_mu, scale=_std) - norm.cdf(_bins[:-1], loc=_mu, scale=_std)
+    expected_counts = probabilities * _num_samples
 
     return expected_counts
 
@@ -70,6 +82,22 @@ def normal_fit_test(_samples, _alpha):
     reject = None
 
     # YOUR CODE HERE #
+
+    mean, std = norm.fit(_samples)  #Creating varriables for mean and std
+
+    bins= np.r_[-np.inf, np.linspace(mean - 2 * std, mean + 2 * std, 9), np.inf]    #9 edges with added infinite boundary
+
+    observed, _ = np.histogram(_samples, bins=bins) #Observed counts per bin
+
+    expected = expected_normal_counts(bins, mean, std, len(_samples))   #Expected counts per bin
+
+    chi_stat, p_value = chisquare(f_obs=observed, f_exp=expected, ddof=2) #ddof=2 because the mean and std were estimated from the samples
+
+    #Boolean to reject hypothesis
+    if p_value < _alpha:
+        reject = True
+    else:
+        reject = False
 
     return chi_stat, p_value, reject
 

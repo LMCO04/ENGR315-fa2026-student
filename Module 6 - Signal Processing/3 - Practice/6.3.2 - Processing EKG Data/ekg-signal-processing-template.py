@@ -1,6 +1,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+####### I Added this
+import pandas as pd
 """
 Step 0: Select which database you wish to use.
 """
@@ -20,7 +22,10 @@ Step #1: load data in matrix from CSV file; skip first two rows. Name the return
 
 signal = 0
 ## YOUR CODE HERE ##
+ekgcsv = pd.read_csv(signal_filepath, skiprows = 2)
 
+signal = [ekgcsv]
+print(signal)
 """
 Step 2: (OPTIONAL) pass data through LOW PASS FILTER
 """
