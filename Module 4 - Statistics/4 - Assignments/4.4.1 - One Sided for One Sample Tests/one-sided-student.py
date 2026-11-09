@@ -52,7 +52,7 @@ def one_sided_tests(_files: list, _mean: float, _alpha: float, _less_than: bool)
 
     for file in _files:
 
-        sample = np.loadtxt(file)   # loading one nuber per line in the array
+        sample = np.loadtxt(file)   # loading one number per line in the array
 
         result = ttest_1samp(sample, popmean = _mean, alternative=alternative) # one sample t-test put against the mean
 

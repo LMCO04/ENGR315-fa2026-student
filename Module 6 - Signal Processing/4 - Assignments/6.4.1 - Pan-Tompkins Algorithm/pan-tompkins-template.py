@@ -1,5 +1,7 @@
 import numpy as np
 from ekg_testbench import EKGTestBench
+import scipy.signal as sp
+
 
 def detect_heartbeats(filepath):
     """
@@ -14,37 +16,52 @@ def detect_heartbeats(filepath):
     # import the CSV file using numpy
     path = filepath
 
+    fs = 360
     # load data in matrix from CSV file; skip first two rows
     ## your code here
+    data = np.loadtxt(path, delimiter = ',', skiprows = 2)
 
     # save each vector as own variable
     ## your code here
+   
+    channel1 = data[:, 1]
+    
 
     # identify one column to process. Call that column signal
 
-    signal = -1 ## your code here
+    signal = channel1 - np.mean(channel1) ## your code here
 
     # pass data through LOW PASS FILTER (OPTIONAL)
     ## your code here
-
+    b, a = sp.butter(2, [5, 15], btype = 'bandpass', fs = fs)
+    signal = sp.filtfilt(b, a, signal)
     # pass data through HIGH PASS FILTER (OPTIONAL) to create BAND PASS result
     ## your code here
 
     # pass data through differentiator
     ## your code here
+    differentiated = np.gradient(signal)
 
     # pass data through square function
     ## your code here
+    squared = differentiated ** 2
 
     # pass through moving average window
     ## your code here
+    window_size = int(0.15 * fs)
+    window = np.ones(window_size) / window_size
+    averaged = np.convolve(squared, window, mode = 'same')
 
     # use find_peaks to identify peaks within averaged/filtered data
     # save the peaks result and return as part of testbench result
 
+
     ## your code here peaks,_ = find_peaks(....)
 
-    beats = None
+    height = 0.25 * np.percentile(averaged, 99)
+    peaks, _ = sp.find_peaks(averaged, height = height, distance = int(0.2 * fs))
+    
+    beats = peaks
 
     # do not modify this line
     return signal, beats

@@ -26,6 +26,7 @@ ekgcsv = pd.read_csv(signal_filepath, skiprows = 2)
 
 signal = [ekgcsv]
 print(signal)
+
 """
 Step 2: (OPTIONAL) pass data through LOW PASS FILTER
 """
