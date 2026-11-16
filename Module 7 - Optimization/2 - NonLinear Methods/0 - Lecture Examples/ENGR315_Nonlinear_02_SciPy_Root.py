@@ -31,6 +31,20 @@ def show_solution(label, result):
     print(f"  Diagonal:        {diagonal:.6f} m (target: 5)")
     print(f"  Message:         {result.message}")
 
+### Testing myself ###
+# def teq(dimensions):
+#     theta1, theta2 = np.deg2rad(dimensions)
+    
+#     L1 = 1
+#     L2 = 0.75
+#     posx = 1.5
+#     posy = 0.8
+
+#     residual1 = L1 * np.cos(theta1) + L2 * np.cos(theta1 + theta2) - posx
+#     residual2 = L1 * np.sin(theta1) + L2 * np.sin(theta1 + theta2) - posy
+
+#     return np.array([residual1, residual2], dtype = float)
+
 
 if __name__ == "__main__":
     initial_guess = [2.0, 4.0]

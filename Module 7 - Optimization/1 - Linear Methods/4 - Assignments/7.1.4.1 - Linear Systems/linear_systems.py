@@ -25,7 +25,11 @@ def direct_solve(_A, _b):
     currents = None
 
     # YOUR CODE HERE #
+    A = np.asarray(_A, dtype=float)
+    b = np.asarray(_b, dtype=float)
 
+    currents = np.linalg.solve(A, b)
+   
     return currents
 
 
@@ -40,6 +44,13 @@ def verify_solution(_A, _b, _x):
     matches = None
 
     # YOUR CODE HERE #
+    A = np.asarray(_A, dtype=float)
+    b = np.asarray(_b, dtype=float)
+    x = np.asarray(_x, dtype=float)
+
+    calculated_b = np.dot(A, x)
+    matches = bool(np.allclose(calculated_b, b))
+    
 
     return calculated_b, matches
 
@@ -62,6 +73,25 @@ def jacobi_solve(_A, _b, _tolerance=0.001, _max_iterations=100):
     converged = None
 
     # YOUR CODE HERE #
+    A = np.asarray(_A, dtype=float)
+    b = np.asarray(_b, dtype=float)
+    
+    x = np.zeros(len(b))  # Initial guess I1 = I2 = I3 = 0
+    D = np.diag(_A)
+    R = _A - np.diag(D)
+    iterations = 0
+    converged = False
+
+    for k in range(1, _max_iterations + 1):
+        x_new = (b - np.dot(R, x)) / D
+        iterations += 1
+        change = np.max(np.abs(x_new - x))
+        print(f'{k:9d} | {x_new[0]:8.4f} {x_new[1]:8.4f} {x_new[2]:8.4f} | {change:10.6f}')
+        x = x_new
+        if change < _tolerance:
+            converged = True
+            break
+
 
     return x, iterations, converged
 
@@ -76,9 +106,14 @@ def scipy_iterative_solve(_A, _b, _rtol=1e-5):
     x = None
     info = None
 
-    # YOUR CODE HERE #
+    A = np.asarray(_A, dtype=float)
+    b = np.asarray(_b, dtype=float)
+    
 
-    return x, info
+    # YOUR CODE HERE #
+    x, info = cg(A, b, rtol=_rtol)
+
+    return x, int(info)
 
 
 if __name__ == "__main__":
