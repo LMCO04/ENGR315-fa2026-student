@@ -16,13 +16,19 @@ def residuals(dimensions):
     f2(x, y) = x + y - 9
     """
     # TODO (20 points): implement the nonlinear equations.
-    return None
-
+    
+    x, y = dimensions
+    residual = np.array([x**2 + y**2 - 41, x + y - 9], dtype=float)
+    
+    return residual
 
 def jacobian(dimensions):
     """Return a NumPy array of shape (2, 2) containing the Jacobian."""
     # TODO (20 points): implement the Jacobian matrix.
-    return None
+    x, y = dimensions
+    jacobian_matrix = np.array([[2*x, 2*y], [1, 1]], dtype=float)
+   
+    return jacobian_matrix
 
 
 def newton_raphson(initial_guess, tolerance=1e-6, max_iterations=50):
@@ -33,7 +39,19 @@ def newton_raphson(initial_guess, tolerance=1e-6, max_iterations=50):
     does not converge within max_iterations, raise RuntimeError.
     """
     # TODO (40 points): implement the iterative Newton-Raphson algorithm.
-    return None
+    
+    x = np.array(initial_guess, dtype=float)
+    for iteration in range(max_iterations):
+        F = residuals(x)
+        if np.max(np.abs(F)) < tolerance:
+            return x
+        J = jacobian(x)
+        x = x + np.linalg.solve(J, -F)
+
+    if np.max(np.abs(residuals(x))) < tolerance:
+        return x
+    raise RuntimeError(f"Newton-Raphson did not converge in {max_iterations} iterations")
+    
 
 
 def solve_scipy(initial_guess):
@@ -42,7 +60,10 @@ def solve_scipy(initial_guess):
     Check solution.success. Raise RuntimeError if the solver fails.
     """
     # TODO (20 points): use root() to solve the system.
-    return None
+    solution = root(residuals, initial_guess)
+    if not solution.success:
+        raise RuntimeError("SciPy solver failed to converge.")
+    return solution.x
 
 
 if __name__ == "__main__":
